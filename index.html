@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7e8f0">
+  <meta name="description" content="Private, browser-based audio transcription for study notes.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>StudyScribe</title>
+  <style>
+    :root{font-family:Inter,system-ui,Arial,sans-serif;color:#29232b;background:#fff9fc}
+    *{box-sizing:border-box} body{margin:0;padding:24px 14px 50px}
+    main{max-width:760px;margin:auto}.brand{font-weight:800;letter-spacing:.3px;color:#9b4775}
+    h1{font-size:clamp(2rem,7vw,3.2rem);margin:12px 0 6px}
+    .sub{color:#6c626a;line-height:1.55}
+    .card{background:white;border:1px solid #f0dce8;border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 8px 30px #6b31500b}
+    label{display:block;font-weight:650;margin:12px 0 7px}
+    input,select,button,textarea{font:inherit}
+    input[type=file],select,textarea{width:100%;border:1px solid #e5d4df;border-radius:12px;padding:12px;background:#fff}
+    button{border:0;border-radius:13px;padding:13px 17px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .primary{background:#a64f80;color:white;width:100%;margin-top:15px}
+    .secondary{background:#f5e8ef;color:#713655}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .row button{flex:1}
+    #status{padding:12px;border-radius:12px;background:#fbf1f6;color:#713655;margin-top:14px;min-height:44px}
+    textarea{min-height:260px;line-height:1.6;resize:vertical}
+    .small{font-size:.88rem;color:#746a72;line-height:1.5}
+    progress{width:100%;height:9px;accent-color:#a64f80;margin-top:12px}
+    .tag{display:inline-block;background:#f7e8f0;color:#87436a;padding:5px 10px;border-radius:99px;font-size:.8rem}
+    footer{font-size:.82rem;color:#817680;text-align:center;margin-top:26px}
+    [dir=rtl]{text-align:right}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">✦ STUDYSCRIBE <span class="tag">FREE · ON-DEVICE</span></div>
+  <h1>Your lessons,<br>turned into notes.</h1>
+  <p class="sub">Upload a lesson recording and create a transcript in French, Arabic or English. Audio is processed in your browser; it is not sent to a transcription server.</p>
+
+  <section class="card">
+    <label for="audioFile">1. Choose an audio recording</label>
+    <input id="audioFile" type="file" accept="audio/*">
+    <label for="language">2. Spoken language</label>
+    <select id="language">
+      <option value="french">French</option>
+      <option value="arabic">Arabic</option>
+      <option value="english">English</option>
+    </select>
+    <button class="primary" id="startBtn">Transcribe audio</button>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <div id="status" role="status" aria-live="polite">Choose an audio file to begin.</div>
+    <p class="small">The first use downloads the speech model (a large download). Keep this page open and connected to the internet until the model is ready. Performance depends on your device; long recordings may take a while.</p>
+  </section>
+
+  <section class="card">
+    <label for="transcript">3. Your transcript</label>
+    <textarea id="transcript" placeholder="Your recognized words will appear here. You can edit them afterwards."></textarea>
+    <div class="row">
+      <button class="secondary" id="copyBtn">Copy text</button>
+      <button class="secondary" id="txtBtn">Download TXT</button>
+      <button class="secondary" id="printBtn">Print / Save PDF</button>
+    </div>
+  </section>
+  <footer>StudyScribe prototype · Check the transcript against the original recording before studying from it.</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
